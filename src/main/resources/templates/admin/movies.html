@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý Phim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1464983953574-0892a716854b?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 20px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            margin-bottom: 40px;
+            background: rgba(255,61,61,0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(14px);
+        }
+        .logo { font-size: 32px; font-weight: 700; color: #ff3d3d; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            color: white; text-decoration: none; font-weight: 500;
+            transition: 0.3s; padding: 10px 15px; border-radius: 8px;
+        }
+        .nav-links a:hover { background: rgba(255,61,61,0.2); color: #ff3d3d; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { font-size: 40px; margin-bottom: 30px; text-align: center; }
+        .btn { padding: 12px 24px; border: none; border-radius: 10px; background: #ff3d3d; color: white; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.3s; }
+        .btn:hover { background: #ff1f1f; }
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+        th, td { border: 1px solid rgba(255,255,255,0.1); padding: 12px; text-align: left; }
+        th { background-color: #ff3d3d; color: white; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.04); }
+        .action-btns { display: flex; gap: 10px; }
+        .danger { background: #dc3545; }
+        .danger:hover { background: #c82333; }
+        @media(max-width:900px) {
+            nav { padding: 20px; flex-direction: column; gap: 20px; }
+            .nav-links { flex-direction: column; gap: 10px; width: 100%; text-align: center; }
+            h1 { font-size: 28px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo">CINEMA+</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/movies">Phim</a>
+        <a href="/admin/showtimes">Suất chiếu</a>
+        <a href="/admin/users">Người dùng</a>
+        <a href="/logout">Đăng xuất</a>
+    </div>
+</nav>
+<div class="container">
+    <h1>Quản lý Phim</h1>
+    <div style="margin-bottom: 20px;">
+        <a href="/admin/movies/add" class="btn">Thêm Phim Mới</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Thể loại</th>
+            <th>Đạo diễn</th>
+            <th>Diễn viên</th>
+            <th>Thời lượng</th>
+            <th>Ngày phát hành</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="movie : ${movies}">
+            <td th:text="${movie.id}"></td>
+            <td th:text="${movie.title}"></td>
+            <td th:text="${movie.genre.name}"></td>
+            <td th:text="${movie.director}"></td>
+            <td th:text="${movie.actors}"></td>
+            <td th:text="${movie.duration} + ' phút'"></td>
+            <td th:text="${#temporals.format(movie.releaseDate, 'dd/MM/yyyy')}"></td>
+            <td class="action-btns">
+                <a th:href="'/admin/movies/edit/' + ${movie.id}" class="btn">Sửa</a>
+                <form th:action="@{'/admin/movies/delete/' + ${movie.id}}" method="post" style="display:inline;">
+                    <button type="submit" class="btn danger" onclick="return confirm('Bạn có chắc muốn xóa phim này?');">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

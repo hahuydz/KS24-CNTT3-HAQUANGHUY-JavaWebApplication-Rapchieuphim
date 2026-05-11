@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            margin-bottom: 40px;
+            background: rgba(255,61,61,0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff3d3d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,61,61,0.2);
+            color: #ff3d3d;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255,61,61,0.2) 0%, rgba(255,61,61,0.1) 100%);
+            border: 1px solid rgba(255,61,61,0.3);
+            backdrop-filter: blur(14px);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(135deg, rgba(255,61,61,0.3) 0%, rgba(255,61,61,0.2) 100%);
+            border-color: rgba(255,61,61,0.5);
+        }
+
+        .card h3 {
+            color: #d1d1d1;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 3em;
+            font-weight: 700;
+            color: #ff3d3d;
+            margin-bottom: 10px;
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff3d3d;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 28px;
+            border: none;
+            border-radius: 12px;
+            background: #ff3d3d;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff1f1f;
+            transform: scale(1.05);
+        }
+
+        @media(max-width:900px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"> CINEMA+</div>
+        <div class="nav-links">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/movies">Phim</a>
+            <a href="/admin/showtimes">Suất chiếu</a>
+            <a href="/admin/users">Người dùng</a>
+            <a href="/logout">Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1> Admin Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Tổng Phim</h3>
+                <div class="card-value" th:text="${totalMovies}">0</div>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Tổng Suất Chiếu</h3>
+                <div class="card-value" th:text="${totalShowTimes}">0</div>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Tổng Khách Hàng</h3>
+                <div class="card-value" th:text="${totalCustomers}">0</div>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>Tổng Nhân Viên</h3>
+                <div class="card-value" th:text="${totalStaff}">0</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>️ Quản lý Phim</h2>
+            <p style="color: #d1d1d1; margin-bottom: 20px;">Thêm, sửa, xóa danh sách phim và quản lý thông tin chi tiết.</p>
+            <div class="button-group">
+                <a href="/admin/movies" class="btn">Xem Danh Sách Phim</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2> Quản lý Suất Chiếu</h2>
+            <p style="color: #d1d1d1; margin-bottom: 20px;">Tạo lịch chiếu mới, kiểm soát xung đột phòng và thời gian dọn phòng.</p>
+            <div class="button-group">
+                <a href="/admin/showtimes" class="btn">Xem Suất Chiếu</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2> Quản lý Người Dùng</h2>
+            <p style="color: #d1d1d1; margin-bottom: 20px;">Quản lý quyền hạn, kích hoạt/hủy kích hoạt tài khoản khách hàng và nhân viên.</p>
+            <div class="button-group">
+                <a href="/admin/users" class="btn">Quản Lý Người Dùng</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

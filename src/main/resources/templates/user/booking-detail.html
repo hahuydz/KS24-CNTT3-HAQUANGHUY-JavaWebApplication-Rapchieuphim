@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khách hàng - Chi tiết Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff3d3d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff3d3d;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .booking-info {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .info-section:last-child {
+            border-bottom: none;
+        }
+
+        .info-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ff3d3d;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row strong {
+            color: #d1d1d1;
+            font-weight: 600;
+        }
+
+        .info-row span {
+            color: white;
+            text-align: right;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: rgba(255,61,61,0.2);
+            color: #ff3d3d;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        td {
+            color: #d1d1d1;
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-start;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-back:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .btn-cancel {
+            background: rgba(220, 53, 69, 0.3);
+            color: #ff6b6b;
+            border: 1px solid rgba(220, 53, 69, 0.5);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(220, 53, 69, 0.5);
+        }
+
+        @media(max-width:900px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .booking-info {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"> CINEMA+</div>
+        <div class="nav-links">
+            <a href="/user/profile">Hồ sơ</a>
+            <a href="/user/showtimes">Suất chiếu</a>
+            <a href="/user/bookings">Booking của tôi</a>
+            <a href="/logout">Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Chi tiết Booking</h1>
+
+        <div class="booking-info">
+            <div class="info-section">
+                <h3> Thông tin phim</h3>
+                <div class="info-row">
+                    <strong>Phim:</strong>
+                    <span th:text="${booking.showTime.movie.title}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Phòng:</strong>
+                    <span th:text="${'Phòng ' + booking.showTime.room.roomNumber + ' (' + booking.showTime.room.type + ')'}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Thời gian chiếu:</strong>
+                    <span th:text="${#temporals.format(booking.showTime.startTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3> Thông tin booking</h3>
+                <div class="info-row">
+                    <strong>ID Booking:</strong>
+                    <span th:text="${booking.id}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Số lượng vé:</strong>
+                    <span th:text="${booking.seats.size()} + ' vé'"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Tổng giá:</strong>
+                    <span th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'" style="color: #4ade80; font-weight: 700;"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Trạng thái:</strong>
+                    <span th:text="${booking.status}"></span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3> Ghế đã đặt</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Số ghế</th>
+                            <th>Loại ghế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="seat : ${booking.seats}">
+                            <td th:text="${seat.seatNumber}"></td>
+                            <td th:text="${seat.seatType}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section" th:if="${booking.status == 'CONFIRMED'}">
+                <h3> Thông tin thanh toán</h3>
+                <div class="info-row">
+                    <strong>Phương thức:</strong>
+                    <span th:text="${booking.paymentMethod}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Ngày thanh toán:</strong>
+                    <span th:text="${#temporals.format(booking.paymentTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>ID giao dịch:</strong>
+                    <span th:text="${booking.transactionId}"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="/user/bookings" class="btn btn-back">← Quay lại</a>
+                <form th:if="${booking.status == 'PENDING'}" action="/user/bookings/cancel/{id}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-cancel" th:formaction="'/user/bookings/cancel/' + ${booking.id}">️ Hủy booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cinema Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background-image:
+                    linear-gradient(rgba(0,0,0,0.75),
+                    rgba(0,0,0,0.85)),
+
+                    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+
+            color:white;
+        }
+
+        nav{
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:25px 80px;
+        }
+
+        .logo{
+
+            font-size:32px;
+            font-weight:700;
+            color:#ff3d3d;
+        }
+
+        .nav-links a{
+
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+
+            color:#ff3d3d;
+        }
+
+        .hero{
+
+            min-height:80vh;
+
+            display:flex;
+            align-items:center;
+
+            padding:0 80px;
+        }
+
+        .hero-content{
+
+            max-width:700px;
+        }
+
+        .tag{
+
+            display:inline-block;
+
+            padding:10px 18px;
+
+            border-radius:30px;
+
+            border:1px solid #ff3d3d;
+
+            background:rgba(255,61,61,0.2);
+
+            margin-bottom:25px;
+        }
+
+        h1{
+
+            font-size:72px;
+
+            line-height:1.1;
+
+            margin-bottom:20px;
+        }
+
+        p{
+
+            font-size:18px;
+
+            line-height:1.8;
+
+            color:#d1d1d1;
+
+            margin-bottom:40px;
+        }
+
+        .buttons{
+
+            display:flex;
+            gap:20px;
+        }
+
+        .btn{
+
+            padding:16px 32px;
+
+            border-radius:12px;
+
+            text-decoration:none;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .btn-primary{
+
+            background:#ff3d3d;
+            color:white;
+        }
+
+        .btn-primary:hover{
+
+            background:#ff1f1f;
+        }
+
+        .btn-secondary{
+
+            border:1px solid rgba(255,255,255,0.3);
+
+            color:white;
+        }
+
+        .btn-secondary:hover{
+
+            background:rgba(255,255,255,0.1);
+        }
+
+        @media(max-width:768px){
+
+            nav,
+            .hero{
+
+                padding:20px;
+            }
+
+            h1{
+
+                font-size:48px;
+            }
+
+            .buttons{
+
+                flex-direction:column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+
+    <div class="logo">
+        CINEMA+
+    </div>
+
+    <div class="nav-links">
+
+        <a th:href="@{/login}">
+            Login
+        </a>
+
+        <a th:href="@{/register}">
+            Register
+        </a>
+
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            🎬 Smart Cinema Booking System
+        </div>
+
+        <h1>
+            Book Movie Tickets Online
+        </h1>
+
+        <p>
+            Enjoy premium online cinema booking with modern UI,
+            fast ticket reservation and amazing movie experiences.
+        </p>
+
+        <div class="buttons">
+
+            <a th:href="@{/login}"
+               class="btn btn-primary">
+
+                Book Now
+            </a>
+
+            <a th:href="@{/register}"
+               class="btn btn-secondary">
+
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

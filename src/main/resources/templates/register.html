@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+
+            background-image:
+                    linear-gradient(rgba(0,0,0,0.75),
+                    rgba(0,0,0,0.85)),
+
+                    url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?q=80&w=1974&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .register-box{
+
+            width:100%;
+            max-width:450px;
+
+            padding:45px;
+
+            border-radius:24px;
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            backdrop-filter:blur(14px);
+
+            color:white;
+        }
+
+        .register-box h1{
+
+            text-align:center;
+
+            margin-bottom:10px;
+
+            font-size:38px;
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#cccccc;
+
+            margin-bottom:35px;
+        }
+
+        .input-box{
+
+            margin-bottom:20px;
+        }
+
+        .input-box label{
+
+            display:block;
+
+            margin-bottom:8px;
+        }
+
+        .input-box input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.12);
+
+            color:white;
+        }
+
+        .input-box input::placeholder{
+
+            color:#cccccc;
+        }
+
+        .btn{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#ff3d3d;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#ff1f1f;
+        }
+
+        .bottom{
+
+            margin-top:25px;
+
+            text-align:center;
+
+            color:#cccccc;
+        }
+
+        .bottom a{
+
+            color:#ff3d3d;
+
+            text-decoration:none;
+
+            font-weight:600;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h1>
+        Create Account
+    </h1>
+
+    <div class="subtitle">
+        Join the best online cinema platform
+    </div>
+
+    <form th:action="@{/register}"
+              th:object="${user}"
+              method="post"
+              autocomplete="off"
+              onsubmit="return validateRegisterForm()">
+        <div th:if="${errorMessage}" style="color: #ff3d3d; text-align: center; margin-bottom: 15px; font-weight: bold;" th:text="${errorMessage}"></div>
+
+        <div class="input-box">
+
+            <label>
+                Username
+            </label>
+
+            <input type="text"
+                   th:field="*{username}"
+                   placeholder="Enter username"
+                   required minlength="4" maxlength="20" pattern="^[a-zA-Z0-9_]+$" autocomplete="username">
+
+        </div>
+
+        <div class="input-box">
+
+            <label>
+                Email
+            </label>
+
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Enter email"
+                   required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" autocomplete="email">
+
+        </div>
+
+        <div class="input-box">
+
+            <label>
+                Password
+            </label>
+
+            <input type="password"
+                   th:field="*{password}"
+                   placeholder="Enter password"
+                   required minlength="6" maxlength="32" autocomplete="new-password" id="password">
+         </div>
+         <div class="input-box">
+             <label>Confirm Password</label>
+             <input type="password" id="confirmPassword" placeholder="Confirm password" required minlength="6" maxlength="32" autocomplete="new-password">
+
+        </div>
+
+        <div class="input-box">
+
+            <label>
+                Full Name
+            </label>
+
+            <input type="text"
+                   th:field="*{fullName}"
+                   placeholder="Enter full name"
+                   required minlength="2" maxlength="50" autocomplete="name">
+
+        </div>
+
+        <div class="input-box">
+
+            <label>
+                Phone Number
+            </label>
+
+            <input type="text"
+                   th:field="*{phoneNumber}"
+                   placeholder="Enter phone number"
+                   required pattern="^0[0-9]{9,10}$" autocomplete="tel">
+
+        </div>
+
+        <button type="submit"
+                class="btn">
+
+            Register Now
+
+        </button>
+
+    </form>
+    <script>
+    function validateRegisterForm() {
+        var pw = document.getElementById('password').value;
+        var cpw = document.getElementById('confirmPassword').value;
+        if (pw !== cpw) {
+            alert('Passwords do not match!');
+            document.getElementById('confirmPassword').focus();
+            return false;
+        }
+        return true;
+    }
+    </script>
+
+    <div class="bottom">
+
+        Already have an account?
+
+        <a th:href="@{/login}">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

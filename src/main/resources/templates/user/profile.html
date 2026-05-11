@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Profile</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background-image:
+                    linear-gradient(rgba(0,0,0,0.82),
+                    rgba(0,0,0,0.88)),
+
+                    url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1974&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+
+            color:white;
+
+            padding:40px;
+        }
+
+        .navbar{
+
+            width:100%;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-bottom:40px;
+        }
+
+        .logo{
+
+            font-size:32px;
+
+            font-weight:700;
+
+            color:#ff3d3d;
+        }
+
+        .logout-btn{
+
+            padding:12px 24px;
+
+            background:#ff3d3d;
+
+            color:white;
+
+            border:none;
+
+            border-radius:12px;
+
+            text-decoration:none;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .logout-btn:hover{
+
+            background:#ff1f1f;
+        }
+
+        .profile-container{
+
+            width:100%;
+
+            max-width:1100px;
+
+            margin:auto;
+
+            display:grid;
+
+            grid-template-columns:350px 1fr;
+
+            gap:30px;
+        }
+
+        .left-card{
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            backdrop-filter:blur(14px);
+
+            border-radius:24px;
+
+            padding:35px;
+
+            text-align:center;
+        }
+
+        .avatar{
+
+            width:130px;
+
+            height:130px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+            border:4px solid #ff3d3d;
+
+            margin-bottom:20px;
+        }
+
+        .username{
+
+            font-size:28px;
+
+            font-weight:700;
+
+            margin-bottom:8px;
+        }
+
+        .role{
+
+            display:inline-block;
+
+            padding:8px 18px;
+
+            border-radius:30px;
+
+            background:#ff3d3d;
+
+            font-size:14px;
+
+            margin-top:10px;
+        }
+
+        .info{
+
+            margin-top:30px;
+
+            text-align:left;
+        }
+
+        .info-item{
+
+            margin-bottom:18px;
+        }
+
+        .info-item h4{
+
+            color:#aaaaaa;
+
+            font-size:14px;
+
+            margin-bottom:6px;
+        }
+
+        .info-item p{
+
+            font-size:16px;
+        }
+
+        .right-card{
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            backdrop-filter:blur(14px);
+
+            border-radius:24px;
+
+            padding:40px;
+        }
+
+        .right-card h2{
+
+            font-size:34px;
+
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+
+            color:#cccccc;
+
+            margin-bottom:35px;
+        }
+
+        .form-group{
+
+            margin-bottom:22px;
+        }
+
+        .form-group label{
+
+            display:block;
+
+            margin-bottom:8px;
+
+            font-size:14px;
+        }
+
+        .form-group input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.12);
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        .form-group input::placeholder{
+
+            color:#cccccc;
+        }
+
+        .save-btn{
+
+            padding:15px 30px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#ff3d3d;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .save-btn:hover{
+
+            background:#ff1f1f;
+        }
+
+        .movie-box{
+
+            margin-top:40px;
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+            gap:20px;
+        }
+
+        .movie-card{
+
+            background:rgba(255,255,255,0.08);
+
+            border-radius:18px;
+
+            overflow:hidden;
+
+            transition:0.3s;
+        }
+
+        .movie-card:hover{
+
+            transform:translateY(-6px);
+        }
+
+        .movie-card img{
+
+            width:100%;
+
+            height:220px;
+
+            object-fit:cover;
+        }
+
+        .movie-content{
+
+            padding:15px;
+        }
+
+        .movie-content h3{
+
+            margin-bottom:8px;
+        }
+
+        .movie-content p{
+
+            color:#cccccc;
+
+            font-size:14px;
+        }
+
+        @media(max-width:900px){
+
+            .profile-container{
+
+                grid-template-columns:1fr;
+            }
+
+            body{
+
+                padding:20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        CINEMA+
+    </div>
+
+    <div style="display: flex; gap: 15px;">
+        <a href="/user/showtimes"
+           style="color: white; text-decoration: none; padding: 12px 24px; background: rgba(255,61,61,0.3); border-radius: 12px; font-weight: 600;">
+            Browse Movies
+        </a>
+        <a href="/user/bookings"
+           style="color: white; text-decoration: none; padding: 12px 24px; background: rgba(255,61,61,0.3); border-radius: 12px; font-weight: 600;">
+            My Bookings
+        </a>
+        <a href="/logout"
+           class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<div class="profile-container">
+
+    <!-- LEFT -->
+
+    <div class="left-card">
+
+        <img class="avatar"
+             src="https://i.pravatar.cc/300"
+             alt="avatar">
+
+        <div class="username"
+             th:text="${user.username}">
+
+            Username
+        </div>
+
+        <div class="role"
+             th:text="${user.role}">
+
+            CUSTOMER
+        </div>
+
+        <div class="info">
+
+            <div class="info-item">
+
+                <h4>Email</h4>
+
+                <p th:text="${user.email}">
+                    email@gmail.com
+                </p>
+
+            </div>
+
+            <div class="info-item">
+
+                <h4>Member Since</h4>
+
+                <p>
+                    Premium Cinema Member
+                </p>
+
+            </div>
+
+            <div class="info-item">
+
+                <h4>Status</h4>
+
+                <p>
+                    Active Account
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-card">
+
+        <h2>
+            Edit Profile
+        </h2>
+
+        <div class="subtitle">
+            Update your personal information
+        </div>
+
+        <form th:action="@{/user/update}"
+              method="post"
+              th:object="${user}">
+
+            <div class="form-group">
+
+                <label>
+                    Username
+                </label>
+
+                <input type="text"
+                       th:field="*{username}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input type="email"
+                       th:field="*{email}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input type="text"
+                       th:field="*{fullName}"
+                       placeholder="Enter full name">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input type="text"
+                       th:field="*{phoneNumber}"
+                       placeholder="Enter phone number">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Address
+                </label>
+
+                <input type="text"
+                       th:field="*{address}"
+                       placeholder="Enter address">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    New Password
+                </label>
+
+                <input type="password"
+                       name="newPassword"
+                       placeholder="Enter new password (leave blank to keep current)">
+
+            </div>
+
+            <button type="submit"
+                    class="save-btn">
+
+                Save Changes
+            </button>
+
+        </form>
+
+        <div class="movie-box">
+
+            <div class="movie-card">
+
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop">
+
+                <div class="movie-content">
+
+                    <h3>Avengers</h3>
+
+                    <p>
+                        Action • Marvel
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="movie-card">
+
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2070&auto=format&fit=crop">
+
+                <div class="movie-content">
+
+                    <h3>Batman</h3>
+
+                    <p>
+                        DC • Action
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="movie-card">
+
+                <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?q=80&w=1974&auto=format&fit=crop">
+
+                <div class="movie-content">
+
+                    <h3>Anime Night</h3>
+
+                    <p>
+                        Anime • Fantasy
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

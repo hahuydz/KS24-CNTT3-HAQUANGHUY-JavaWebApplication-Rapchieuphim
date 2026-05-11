@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card h3 { margin-top: 0; }
+        .card-value { font-size: 2em; font-weight: bold; }
+        nav { margin-bottom: 20px; padding: 10px; background-color: #f8f9fa; }
+        nav a { margin-right: 15px; text-decoration: none; color: #667eea; font-weight: bold; }
+        button { padding: 10px 15px; background-color: #667eea; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #764ba2; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/staff/dashboard">Dashboard</a>
+        <a href="/staff/showtimes">Suất chiếu</a>
+        <a href="/staff/bookings">Booking</a>
+        <a href="/logout">Đăng xuất</a>
+    </nav>
+
+    <div class="container">
+        <h1>Dashboard Nhân viên</h1>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Booking chưa thanh toán</h3>
+                <div class="card-value" th:text="${pendingBookings}"></div>
+            </div>
+            <div class="card">
+                <h3>Booking đã thanh toán</h3>
+                <div class="card-value" th:text="${confirmedBookings}"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h2>Quản lý Suất chiếu</h2>
+            <a href="/staff/showtimes"><button>Xem danh sách suất chiếu</button></a>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h2>Quản lý Booking</h2>
+            <a href="/staff/bookings"><button>Xem tất cả booking</button></a>
+        </div>
+    </div>
+</body>
+</html>

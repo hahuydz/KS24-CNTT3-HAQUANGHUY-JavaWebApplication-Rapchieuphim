@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khách hàng - Danh sách Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff3d3d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff3d3d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff3d3d;
+        }
+
+        .alert-error {
+            background: rgba(220, 53, 69, 0.15);
+            color: #ff6b6b;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4ade80;
+            border-left-color: #4ade80;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: rgba(255,61,61,0.2);
+        }
+
+        th, td {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 20px;
+            text-align: left;
+        }
+
+        th {
+            font-weight: 600;
+            color: #ff3d3d;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        td {
+            color: #d1d1d1;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,61,61,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #fbc02d;
+        }
+
+        .status-confirmed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4ade80;
+        }
+
+        .status-cancelled {
+            background: rgba(220, 53, 69, 0.2);
+            color: #ff6b6b;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-right: 8px;
+        }
+
+        .btn-view {
+            background: rgba(102, 126, 234, 0.3);
+            color: #a5b4fc;
+            border: 1px solid rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-view:hover {
+            background: rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-cancel {
+            background: rgba(220, 53, 69, 0.3);
+            color: #ff6b6b;
+            border: 1px solid rgba(220, 53, 69, 0.5);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(220, 53, 69, 0.5);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(14px);
+        }
+
+        .empty-state h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: #d1d1d1;
+            margin-bottom: 30px;
+        }
+
+        .empty-btn {
+            padding: 12px 30px;
+            background: #ff3d3d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .empty-btn:hover {
+            background: #ff1f1f;
+        }
+
+        @media(max-width:900px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🎬 CINEMA+</div>
+        <div class="nav-links">
+            <a href="/user/profile">Hồ sơ</a>
+            <a href="/user/showtimes">Suất chiếu</a>
+            <a href="/user/bookings">Booking của tôi</a>
+            <a href="/logout">Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Booking của tôi</h1>
+
+        <div th:if="${param.error}" class="alert alert-error" th:text="${param.error}"></div>
+        <div th:if="${param.success}" class="alert alert-success" th:text="${param.success}"></div>
+
+        <div th:if="!${bookings.isEmpty()}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Phim</th>
+                        <th>Thời gian</th>
+                        <th>Số vé</th>
+                        <th>Tổng giá</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày đặt</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td th:text="${booking.id}"></td>
+                        <td th:text="${booking.showTime.movie.title}"></td>
+                        <td th:text="${#temporals.format(booking.showTime.startTime, 'dd/MM HH:mm')}"></td>
+                        <td th:text="${booking.seats.size()}"></td>
+                        <td th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${booking.status == 'PENDING' ? 'status-pending' : booking.status == 'CONFIRMED' ? 'status-confirmed' : 'status-cancelled'}"
+                                  th:text="${booking.status}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(booking.bookingTime, 'dd/MM HH:mm')}"></td>
+                        <td>
+                            <a th:href="'/user/bookings/' + ${booking.id}" class="action-btn btn-view">Chi tiết</a>
+                            <form th:if="${booking.status == 'PENDING'}" action="/user/bookings/cancel/{id}" method="POST" style="display: inline;">
+                                <button type="submit" class="action-btn btn-cancel" th:formaction="'/user/bookings/cancel/' + ${booking.id}">Hủy</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${bookings.isEmpty()}" class="empty-state">
+            <h2>📽️ Chưa có booking nào</h2>
+            <p>Hãy bắt đầu bằng cách lựa chọn một bộ phim yêu thích của bạn.</p>
+            <a href="/user/showtimes" class="empty-btn">Xem suất chiếu</a>
+        </div>
+    </div>
+</body>
+</html>
+
+

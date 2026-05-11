@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý Người dùng</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            background:
+                    linear-gradient(rgba(0,0,0,0.88),rgba(0,0,0,0.92)),
+                    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            color:white;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            width:100%;
+            padding:22px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            backdrop-filter:blur(12px);
+            background:rgba(0,0,0,0.45);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+            position:sticky;
+            top:0;
+            z-index:999;
+        }
+
+        .logo{
+            font-size:34px;
+            font-weight:800;
+            color:#ff3b3b;
+            letter-spacing:1px;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:28px;
+            align-items:center;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+            position:relative;
+        }
+
+        .nav-links a:hover{
+            color:#ff3b3b;
+        }
+
+        .nav-links a::after{
+            content:'';
+            position:absolute;
+            left:0;
+            bottom:-6px;
+            width:0;
+            height:2px;
+            background:#ff3b3b;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover::after{
+            width:100%;
+        }
+
+        /* MAIN */
+
+        .container{
+            width:92%;
+            max-width:1450px;
+            margin:40px auto;
+        }
+
+        .hero{
+            margin-bottom:35px;
+        }
+
+        .badge{
+            display:inline-block;
+            padding:10px 18px;
+            border-radius:999px;
+            background:rgba(255,59,59,0.12);
+            border:1px solid rgba(255,59,59,0.4);
+            color:#ff6666;
+            margin-bottom:20px;
+            font-size:14px;
+        }
+
+        .hero h1{
+            font-size:58px;
+            line-height:1.1;
+            font-weight:800;
+            margin-bottom:16px;
+        }
+
+        .hero p{
+            max-width:700px;
+            color:#d5d5d5;
+            line-height:1.7;
+        }
+
+        /* CARD */
+
+        .glass-card{
+            background:rgba(17,17,17,0.75);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:35px;
+            margin-bottom:35px;
+            backdrop-filter:blur(16px);
+            box-shadow:0 10px 40px rgba(0,0,0,0.45);
+        }
+
+        .glass-card h2{
+            font-size:30px;
+            margin-bottom:25px;
+            color:white;
+        }
+
+        /* TABLE */
+
+        .table-wrapper{
+            overflow-x:auto;
+            border-radius:18px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:rgba(255,59,59,0.12);
+        }
+
+        th{
+            padding:18px;
+            text-align:left;
+            color:#ff6666;
+            font-size:14px;
+            font-weight:700;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        td{
+            padding:18px;
+            border-bottom:1px solid rgba(255,255,255,0.06);
+            color:#f1f1f1;
+            font-size:14px;
+        }
+
+        tbody tr{
+            transition:0.3s;
+        }
+
+        tbody tr:hover{
+            background:rgba(255,255,255,0.04);
+        }
+
+        /* STATUS */
+
+        .status{
+            padding:8px 14px;
+            border-radius:999px;
+            font-size:13px;
+            font-weight:600;
+            display:inline-block;
+        }
+
+        .active{
+            background:rgba(40,167,69,0.18);
+            color:#52ff88;
+        }
+
+        .inactive{
+            background:rgba(220,53,69,0.18);
+            color:#ff7c8c;
+        }
+
+        /* BUTTONS */
+
+        .action-group{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:11px 18px;
+            border:none;
+            border-radius:12px;
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:13px;
+        }
+
+        .btn-role{
+            background:linear-gradient(135deg,#ff3b3b,#ff1f1f);
+            box-shadow:0 8px 20px rgba(255,59,59,0.25);
+        }
+
+        .btn-role:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 25px rgba(255,59,59,0.4);
+        }
+
+        .btn-danger{
+            background:linear-gradient(135deg,#dc3545,#b91d2c);
+        }
+
+        .btn-danger:hover{
+            opacity:0.9;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            nav{
+                padding:20px;
+                flex-direction:column;
+                gap:18px;
+            }
+
+            .nav-links{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .hero h1{
+                font-size:42px;
+            }
+
+            .glass-card{
+                padding:20px;
+            }
+
+            td,th{
+                font-size:13px;
+                padding:14px;
+            }
+
+            .action-group{
+                flex-direction:column;
+            }
+
+            .btn{
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+    <script>
+        function confirmAction(msg) {
+            return confirm(msg);
+        }
+    </script>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">CINEMA+</div>
+
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/movies">Phim</a>
+        <a href="/admin/showtimes">Suất chiếu</a>
+        <a href="/admin/users">Người dùng</a>
+        <a href="/logout">Đăng xuất</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="badge">
+            👥 Cinema Management System
+        </div>
+
+        <h1>
+            Quản lý<br>
+            Người dùng
+        </h1>
+
+        <p>
+            Theo dõi khách hàng, quản lý nhân viên và phân quyền
+            hệ thống với giao diện phong cách rạp chiếu phim hiện đại.
+        </p>
+
+    </div>
+
+    <!-- CUSTOMERS -->
+
+    <div class="glass-card">
+
+        <h2>Khách hàng</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Họ tên</th>
+                    <th>Điện thoại</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="customer : ${customers}">
+
+                    <td th:text="${customer.id}"></td>
+
+                    <td th:text="${customer.username}"></td>
+
+                    <td th:text="${customer.email}"></td>
+
+                    <td th:text="${customer.fullName}"></td>
+
+                    <td th:text="${customer.phoneNumber}"></td>
+
+                    <td>
+
+                            <span
+                                    th:class="${customer.active ? 'status active' : 'status inactive'}"
+                                    th:text="${customer.active ? 'Hoạt động' : 'Không hoạt động'}">
+
+                            </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="action-group">
+
+                            <form method="POST" style="display:inline;">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-role"
+                                        th:formaction="'/admin/users/change-role/' + ${customer.id} + '/STAFF'"
+                                        onclick="return confirmAction('Bạn có chắc chắn muốn chuyển thành Staff?')">
+
+                                    Chuyển Staff
+
+                                </button>
+
+                            </form>
+
+                            <form method="POST" style="display:inline;">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-danger"
+                                        th:formaction="'/admin/users/deactivate/' + ${customer.id}"
+                                        onclick="return confirmAction('Bạn có chắc chắn muốn vô hiệu hóa người dùng này?')">
+
+                                    Vô hiệu hóa
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- STAFF -->
+
+    <div class="glass-card">
+
+        <h2>Nhân viên</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Họ tên</th>
+                    <th>Điện thoại</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="staff : ${staff}">
+
+                    <td th:text="${staff.id}"></td>
+
+                    <td th:text="${staff.username}"></td>
+
+                    <td th:text="${staff.email}"></td>
+
+                    <td th:text="${staff.fullName}"></td>
+
+                    <td th:text="${staff.phoneNumber}"></td>
+
+                    <td>
+
+                            <span
+                                    th:class="${staff.active ? 'status active' : 'status inactive'}"
+                                    th:text="${staff.active ? 'Hoạt động' : 'Không hoạt động'}">
+
+                            </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="action-group">
+
+                            <form method="POST" style="display:inline;">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-role"
+                                        th:formaction="'/admin/users/change-role/' + ${staff.id} + '/CUSTOMER'"
+                                        onclick="return confirmAction('Bạn có chắc chắn muốn chuyển thành Customer?')">
+
+                                    Chuyển Customer
+
+                                </button>
+
+                            </form>
+
+                            <form method="POST" style="display:inline;">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-danger"
+                                        th:formaction="'/admin/users/deactivate/' + ${staff.id}"
+                                        onclick="return confirmAction('Bạn có chắc chắn muốn vô hiệu hóa người dùng này?')">
+
+                                    Vô hiệu hóa
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

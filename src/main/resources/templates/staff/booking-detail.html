@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Chi tiết Booking</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .booking-info { background-color: #f8f9fa; padding: 20px; border-radius: 5px; }
+        .info-section { margin-bottom: 20px; }
+        .info-section h3 { border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; }
+        button { padding: 10px 15px; background-color: #667eea; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #764ba2; }
+        nav { margin-bottom: 20px; padding: 10px; background-color: #f8f9fa; }
+        nav a { margin-right: 15px; text-decoration: none; color: #667eea; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/staff/dashboard">Dashboard</a>
+        <a href="/staff/showtimes">Suất chiếu</a>
+        <a href="/staff/bookings">Booking</a>
+        <a href="/logout">Đăng xuất</a>
+    </nav>
+
+    <div class="container">
+        <h1>Chi tiết Booking</h1>
+
+        <div class="booking-info">
+            <div class="info-section">
+                <h3>Thông tin khách hàng</h3>
+                <div class="info-row">
+                    <strong>Tên:</strong>
+                    <span th:text="${booking.user.fullName}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Email:</strong>
+                    <span th:text="${booking.user.email}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Điện thoại:</strong>
+                    <span th:text="${booking.user.phoneNumber}"></span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Thông tin phim</h3>
+                <div class="info-row">
+                    <strong>Phim:</strong>
+                    <span th:text="${booking.showTime.movie.title}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Phòng:</strong>
+                    <span th:text="${'Phòng ' + booking.showTime.room.roomNumber}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Thời gian chiếu:</strong>
+                    <span th:text="${#temporals.format(booking.showTime.startTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Thông tin booking</h3>
+                <div class="info-row">
+                    <strong>ID Booking:</strong>
+                    <span th:text="${booking.id}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Số lượng vé:</strong>
+                    <span th:text="${booking.seats.size()}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Tổng giá:</strong>
+                    <span th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Trạng thái:</strong>
+                    <span th:text="${booking.status}"></span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Ghế đã đặt</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Số ghế</th>
+                            <th>Loại ghế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="seat : ${booking.seats}">
+                            <td th:text="${seat.seatNumber}"></td>
+                            <td th:text="${seat.seatType}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${booking.status == 'CONFIRMED'}" class="info-section">
+                <h3>Thông tin thanh toán</h3>
+                <div class="info-row">
+                    <strong>Phương thức:</strong>
+                    <span th:text="${booking.paymentMethod}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>Ngày thanh toán:</strong>
+                    <span th:text="${#temporals.format(booking.paymentTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+                <div class="info-row">
+                    <strong>ID giao dịch:</strong>
+                    <span th:text="${booking.transactionId}"></span>
+                </div>
+            </div>
+
+            <a href="/staff/bookings"><button>Quay lại</button></a>
+        </div>
+    </div>
+</body>
+</html>
